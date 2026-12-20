@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Word Finder</title>
+    <meta name="description" content="List every word that fits what you know: letters in order, a length, and letters the word may, must or can't use." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+    <meta name="theme-color" content="#28343f" />
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <h1>Word Finder</h1>
+        <div class="ps-header__tools">
+          <ps-help label="About this app">
+            <h2>About Word Finder</h2>
+            <p>Word Finder looks up every word that fits what you know: letters in certain places, a length, and letters the word must use or can't use. It isn't one game's helper, so it's handy for all sorts of word games, such as:</p>
+            <ul>
+              <li><b>Crosswords</b>, when you know some of the letters in an answer.</li>
+              <li><b>Scrabble</b>, <b>Words With Friends</b> and <b>Upwords</b>, to find words your tiles can make.</li>
+              <li><b>Jumble</b> and other anagram puzzles, to unscramble a set of letters.</li>
+              <li><b>Wheel of Fortune</b> style puzzles, when some letters are showing.</li>
+              <li>Card games built on letters, such as <b>Quiddler</b>.</li>
+            </ul>
+            <p>Tell it what you know, in any mix: a few letters in order with gaps between them, how long the word is, and the letters it may, must or can't use. It lists every word in a big dictionary of about 349,000 words that fits, A to Z, so expect some unusual ones alongside the everyday words.</p>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes">
+        <div class="ps-pane ps-pane--sticky">
+          <h2 id="clues-title">Word clues</h2>
+          <small id="clues-hint">Letters you know, in order, with ? for each gap: W?RD finds WARD and SWORDS.</small>
+          <input type="text" name="template" aria-labelledby="clues-title" aria-describedby="clues-hint" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" />
+          <h2 id="length-title">Word length</h2>
+          <small id="length-hint">Leave blank for any length.</small>
+          <input type="number" name="length" min="1" inputmode="numeric" aria-labelledby="length-title" aria-describedby="length-hint" />
+          <fieldset id="lengthfieldset" class="closed">
+            <label>
+              <input type="radio" name="lengthtype" value="exact" checked />
+              <span><strong>Exactly</strong> this long</span>
+            </label>
+            <label>
+              <input type="radio" name="lengthtype" value="min" />
+              <span><strong>At least</strong> this long</span>
+            </label>
+            <label>
+              <input type="radio" name="lengthtype" value="max" />
+              <span><strong>At most</strong> this long</span>
+            </label>
+          </fieldset>
+          <h2 id="letters-title">Letters</h2>
+          <small id="letters-hint">Your tiles, or letters to rule out. Leave blank for any letters.</small>
+          <input type="text" name="tray" aria-labelledby="letters-title" aria-describedby="letters-hint" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" />
+          <fieldset id="trayfieldset" class="closed">
+            <label>
+              <input type="radio" name="traytype" value="somere" checked />
+              <span>Can use some or all, repeats allowed</span>
+            </label>
+            <label>
+              <input type="radio" name="traytype" value="someno" />
+              <span>Can use some or all, no repeats</span>
+            </label>
+            <label>
+              <input type="radio" name="traytype" value="allre" />
+              <span>Must use all, repeats allowed</span>
+            </label>
+            <label>
+              <input type="radio" name="traytype" value="allno" />
+              <span>Must use all, no repeats</span>
+            </label>
+            <label>
+              <input type="radio" name="traytype" value="none" />
+              <span>Can't use <strong>any</strong></span>
+            </label>
+          </fieldset>
+        </div>
+        <div class="ps-pane">
+          <h2>Results</h2>
+          <div class="results" aria-live="polite"><p class="note">Type a clue, a length or some letters to see the words that fit.</p></div>
+          <button type="button" class="ps-btn--block more" id="more" hidden>Show 100 more</button>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset-words@1/playset-words.js"></script>
+    <script src="all.js"></script>
+    <script src="finder.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

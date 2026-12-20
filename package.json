@@ -1,0 +1,12 @@
+{
+  "name": "word-finder",
+  "private": true,
+  "description": "List every word that fits what you know: letters in order, a length, and letters the word may, must or can't use.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.0",
+    "playset-words": "^1.1.0"
+  }
+}
