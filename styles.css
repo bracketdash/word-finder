@@ -106,7 +106,6 @@ label:has(input:checked) {
 /* Larger screens: the clues stay put beside a wide list of results. */
 @media (min-width: 960px) {
   .ps-container.ps-panes { --ps-pane-2: 640px; }
-  .ps-panes > .ps-pane > h2:first-child { margin-top: 0; } /* side by side, both panes start at the top */
 }
 
 .more {
