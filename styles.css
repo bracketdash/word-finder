@@ -48,6 +48,7 @@ fieldset.closed {
   margin: 0;
   overflow: hidden;
   padding: 0;
+  visibility: hidden; /* so Tab skips the options too */
 }
 
 label:has(input[type="radio"]) {

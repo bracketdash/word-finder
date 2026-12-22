@@ -62,11 +62,17 @@ moreButton.addEventListener("click", () => {
   displayWords();
 });
 
+/** Clean up a box as it's typed in, keeping the cursor where it was. */
+function tidy(input, clean) {
+  const cleanValue = clean(input.value);
+  if (input.value === cleanValue) return;
+  const at = clean(input.value.slice(0, input.selectionStart)).length;
+  input.value = cleanValue;
+  input.setSelectionRange(at, at);
+}
+
 function handleChangeTemplate() {
-  const cleanValue = template.value.toLowerCase().replace(/[^a-z]/g, "?");
-  if (template.value !== cleanValue) {
-    template.value = cleanValue;
-  }
+  tidy(template, (text) => text.toLowerCase().replace(/[^a-z]/g, "?"));
   displayFirstWords();
 }
 
@@ -84,11 +90,8 @@ function handleChangeLength() {
 }
 
 function handleChangeTray() {
-  const cleanValue = tray.value.toLowerCase().replace(/[^a-z]/g, "");
-  if (tray.value !== cleanValue) {
-    tray.value = cleanValue;
-  }
-  if (cleanValue.length) {
+  tidy(tray, (text) => text.toLowerCase().replace(/[^a-z]/g, ""));
+  if (tray.value.length) {
     trayfieldset.className = "open";
   } else {
     trayfieldset.className = "closed";

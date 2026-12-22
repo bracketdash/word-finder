@@ -38,7 +38,7 @@
           <h2 id="length-title">Word length</h2>
           <small id="length-hint">Leave blank for any length.</small>
           <input type="number" name="length" min="1" inputmode="numeric" aria-labelledby="length-title" aria-describedby="length-hint" />
-          <fieldset id="lengthfieldset" class="closed">
+          <fieldset id="lengthfieldset" aria-labelledby="length-title" class="closed">
             <label>
               <input type="radio" name="lengthtype" value="exact" checked />
               <span><strong>Exactly</strong> this long</span>
@@ -55,7 +55,7 @@
           <h2 id="letters-title">Letters</h2>
           <small id="letters-hint">Your tiles, or letters to rule out. Leave blank for any letters.</small>
           <input type="text" name="tray" aria-labelledby="letters-title" aria-describedby="letters-hint" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" />
-          <fieldset id="trayfieldset" class="closed">
+          <fieldset id="trayfieldset" aria-labelledby="letters-title" class="closed">
             <label>
               <input type="radio" name="traytype" value="somere" checked />
               <span>Can use some or all, repeats allowed</span>
