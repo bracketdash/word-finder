@@ -15,7 +15,7 @@ const moreButton = document.getElementById("more");
 
 const STORAGE_KEY = "wordfinder";
 
-let trie = null; // the word list as a flat trie (Playset.words.compileTrie)
+let trie = null; // the word list as a flat trie (AnnaGram.compileTrie)
 
 const PAGE = 100; // words shown at a time; more on request
 let shown = PAGE;
@@ -27,7 +27,7 @@ function displayWords() {
     return;
   }
   // Read the word list the first time it's needed (it's usually read already, just after the page loads).
-  if (!trie) trie = Playset.words.compileTrie(Playset.words.packed("all"));
+  if (!trie) trie = AnnaGram.compileTrie(AnnaGram.packed("all"));
   let len = parseInt(length.value, 10);
   if (isNaN(len)) len = 0;
   // The search itself is in finder.js.
@@ -157,6 +157,6 @@ restore();
 
 // Read the word list once the page has shown, and list words for anything typed before it was ready.
 setTimeout(() => {
-  if (!trie) trie = Playset.words.compileTrie(Playset.words.packed("all"));
+  if (!trie) trie = AnnaGram.compileTrie(AnnaGram.packed("all"));
   if (template.value || length.value || tray.value) displayWords();
 });
