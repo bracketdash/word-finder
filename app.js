@@ -42,15 +42,16 @@ function displayWords() {
   let len = parseInt(length.value, 10);
   if (isNaN(len)) len = 0;
   // The search itself is in finder.js.
-  const { words, more } = WordFinder.find(wordList(), {
+  const { words: found } = WordFinder.find(wordList(), {
     clues: template.value,
     length: len,
     lengthType: lengthType.find(({ checked }) => checked).value,
     letters: tray.value,
     lettersType: trayType.find(({ checked }) => checked).value,
-    max: shown,
+    max: shown + PAGE, // a page further than is shown, to know how many more there are
     skip: AnnaGram.isRude, // swearing and slurs (undefined, so nothing, in an AnnaGram from before isRude)
   });
+  const words = found.slice(0, shown), more = found.length - words.length;
   let markup = "";
   words.forEach((word) => {
     markup += `<div>${word}</div>`;
@@ -59,6 +60,7 @@ function displayWords() {
     markup = '<p class="note">No words match.</p>';
   }
   results.innerHTML = markup;
+  moreButton.textContent = `Show ${more} more`;
   moreButton.hidden = !more;
 }
 

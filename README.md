@@ -6,7 +6,7 @@ Lists every word that fits what you know: letters in order, a length, and letter
 2. Under **Word clues**, type the letters you know, in order, with `?` for each gap. The clues can sit anywhere in the word: `W?RD` finds WARD, WORD and SWORDS. Anything that isn't a letter turns into `?`. Leave it blank if you know no letters in order.
 3. Under **Word length**, type how many letters, then pick whether the word is exactly, at least or at most that long. Leave it blank for any length.
 4. Under **Letters**, type your tiles (or the letters to rule out), then pick how the word uses them: some or all of them, with or without repeats; all of them, with or without repeats; or none of them. Letters already in the clues don't count against these: with clues `Q` and letters `UIT`, QUIT fits.
-5. The words that fit show up as you type, 100 at a time, the most common first. Tap **Longest**, **Shortest** or **A to Z** to list them another way (words of the same length still go common ones first). **Show 100 more** lists the next ones.
+5. The words that fit show up as you type, 100 at a time, the most common first. Tap **Longest**, **Shortest** or **A to Z** to list them another way (words of the same length still go common ones first). The button under them lists the next ones, and says how many: 100, or however many are left.
 
 The boxes and the options under them are saved in your browser.
 
