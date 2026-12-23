@@ -122,6 +122,11 @@ section("Letters", () => {
   eq("usesLetters: all, no repeats", [F.usesLetters(["b", "a"], ["a", "b"], "allno"), F.usesLetters(["a"], ["a", "a"], "allno"), F.usesLetters(["a", "a"], ["a"], "allno")], [true, true, false]);
 });
 
+section("Rude words", () => {
+  const four = F.find(TRIE, { clues: "sh", length: 4, max: Infinity, skip: W.isRude }).words;
+  check("left out when the page asks", four.includes("ship") && !four.some(W.isRude) && F.find(TRIE, { clues: "sh", length: 4, max: Infinity }).words.some(W.isRude));
+});
+
 section("Before the list loads", () => {
   eq("no trie yet: nothing, and nothing more", F.find(null, { clues: "cat" }), { words: [], more: false });
 });

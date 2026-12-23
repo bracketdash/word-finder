@@ -71,9 +71,10 @@
   /**
    * The first `max` words that fit, A to Z, and whether there are more.
    * `clues` is lowercase letters and "?"; `length` a number or 0 for any;
-   * `letters` a string of lowercase letters ("" for no limit).
+   * `letters` a string of lowercase letters ("" for no limit); `skip` says
+   * which words to leave out.
    */
-  function find(trie, { clues = "", length = 0, lengthType = "exact", letters = "", lettersType = "somere", max = 100 } = {}) {
+  function find(trie, { clues = "", length = 0, lengthType = "exact", letters = "", lettersType = "somere", max = 100, skip = () => false } = {}) {
     const pattern = new RegExp(clues.replaceAll("?", "."));
     const lettersToRemove = clues.replaceAll("?", "").split("");
     const tray = letters.split("");
@@ -87,7 +88,7 @@
       const [node, prefix] = stack.pop();
       if (trie.end[node] && pattern.test(prefix) && fitsLength(prefix.length)) {
         const used = !tray.length ? [] : lettersToRemove.length ? removeMatchedLetters(prefix, pattern, lettersToRemove) : prefix.split("");
-        if (!tray.length || usesLetters(used, tray, lettersType)) {
+        if ((!tray.length || usesLetters(used, tray, lettersType)) && !skip(prefix)) {
           if (words.length === max) { more = true; break; }
           words.push(prefix);
         }

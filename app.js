@@ -38,6 +38,7 @@ function displayWords() {
     letters: tray.value,
     lettersType: trayType.find(({ checked }) => checked).value,
     max: shown,
+    skip: AnnaGram.isRude, // swearing and slurs (undefined, so nothing, in an AnnaGram from before isRude)
   });
   let markup = "";
   words.forEach((word) => {

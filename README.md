@@ -12,7 +12,7 @@ The boxes and the options under them are saved in your browser.
 
 ## Words
 
-Words come from the `all` list, about 349,000 words packed into `all.js` in this folder, so expect some unusual ones among the everyday words.
+Words come from the `all` list, about 349,000 words packed into `all.js` in this folder, so expect some unusual ones among the everyday words. Rude words are left out.
 
 ## How it works
 
