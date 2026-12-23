@@ -1,6 +1,6 @@
 /* Word Finder's search, shared by the page and the tests.
  *
- * It walks the word list as a flat trie (Playset.words.compileTrie, from Playset's words plugin)
+ * It walks the word list as a flat trie (Playset.words.compileTrie, from AnnaGram)
  * depth first, A to Z, so words come out in alphabetical order and the search
  * can stop as soon as it has enough. A word must:
  *   - contain the clues somewhere ("?" is any one letter: "w?rd" fits "sword"),

@@ -1,6 +1,6 @@
 // Word Finder: the search against a plain filter over the whole word list.
 // Run from the app's folder: node tests/finder.test.js
-const W = require("playset-words");
+const W = require("anna-gram");
 require("../all.js"); // the all list ships in this folder
 const F = require("../finder.js");
 const { check, eq, section, done } = require("./check.js").suite();

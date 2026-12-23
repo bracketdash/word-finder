@@ -20,6 +20,6 @@ The word list is read into a compact letter tree once, just after the page loads
 
 ## Built with
 
-[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the boxes, and its words plugin reads the word list into the letter tree the search walks. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `finder.js` (the search), `all.js` (the word list, packed by the words plugin) and `styles.css`. Open `index.html` straight from disk, or see it live.
+[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the boxes, and [AnnaGram](https://bracketdash.github.io/anna-gram/), a word library that plugs into Playset, reads the word list into the letter tree the search walks. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `finder.js` (the search), `all.js` (the word list, packed by AnnaGram) and `styles.css`. Open `index.html` straight from disk, or see it live.
 
 Tests: `npm install`, then `npm test`. `tests/finder.test.js` checks the search against a plain filter over the whole word list.
