@@ -15,7 +15,20 @@ const moreButton = document.getElementById("more");
 
 const STORAGE_KEY = "wordfinder";
 
-let trie = null; // the word list as a flat trie (AnnaGram.compileTrie)
+const ORDERS = [
+  { id: "known", name: "Common" },
+  { id: "longest", name: "Longest" },
+  { id: "shortest", name: "Shortest" },
+  { id: "az", name: "A to Z" },
+];
+let order = "known";
+const lists = {}; // the word list in each order, made the first time it's needed
+
+/** The word list in the order picked. */
+function wordList() {
+  if (!lists[order]) lists[order] = WordFinder.inOrder(AnnaGram.list("all"), order, AnnaGram.ranks("common"));
+  return lists[order];
+}
 
 const PAGE = 100; // words shown at a time; more on request
 let shown = PAGE;
@@ -26,12 +39,10 @@ function displayWords() {
     results.innerHTML = '<p class="note">Type a clue, a length or some letters to see the words that fit.</p>';
     return;
   }
-  // Read the word list the first time it's needed (it's usually read already, just after the page loads).
-  if (!trie) trie = AnnaGram.compileTrie(AnnaGram.packed("all"));
   let len = parseInt(length.value, 10);
   if (isNaN(len)) len = 0;
   // The search itself is in finder.js.
-  const { words, more } = WordFinder.find(trie, {
+  const { words, more } = WordFinder.find(wordList(), {
     clues: template.value,
     length: len,
     lengthType: lengthType.find(({ checked }) => checked).value,
@@ -126,6 +137,7 @@ function save() {
     lengthType: checkedValue(lengthType),
     letters: tray.value,
     lettersType: checkedValue(trayType),
+    order,
   }); // private mode: carry on
 }
 
@@ -140,11 +152,13 @@ function normalize(saved) {
     lengthType: pick(lengthType, s.lengthType),
     letters: text(s.letters).toLowerCase().replace(/[^a-z]/g, ""),
     lettersType: pick(trayType, s.lettersType),
+    order: WordFinder.ORDERS.includes(s.order) ? s.order : "known",
   };
 }
 
 function restore() {
   const saved = normalize(Playset.store.read(STORAGE_KEY)); // a broken save starts fresh
+  order = saved.order;
   template.value = saved.clues;
   length.value = saved.length;
   tray.value = saved.letters;
@@ -156,8 +170,18 @@ function restore() {
 
 restore();
 
+Playset.choice(document.getElementById("order"), {
+  label: "Order",
+  options: ORDERS,
+  value: order,
+  onPick(id) {
+    order = id;
+    displayFirstWords();
+  },
+});
+
 // Read the word list once the page has shown, and list words for anything typed before it was ready.
 setTimeout(() => {
-  if (!trie) trie = AnnaGram.compileTrie(AnnaGram.packed("all"));
+  wordList();
   if (template.value || length.value || tray.value) displayWords();
 });

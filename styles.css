@@ -72,6 +72,8 @@ label:has(input:checked) {
   color: var(--ps-ink);
 }
 
+#order { margin: var(--ps-space-2) 0 var(--ps-space-3); }
+
 /* Matching words, as small tiles. */
 .results {
   display: flex;

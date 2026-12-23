@@ -1,8 +1,8 @@
 /* Word Finder's search, shared by the page and the tests.
  *
- * It walks the word list as a flat trie (AnnaGram.compileTrie)
- * depth first, A to Z, so words come out in alphabetical order and the search
- * can stop as soon as it has enough. A word must:
+ * It goes down the word list in the order asked for (see `inOrder`), so the best
+ * words come first and it can stop as soon as it has enough.
+ * A word must:
  *   - contain the clues somewhere ("?" is any one letter: "w?rd" fits "sword"),
  *   - be the right length (exact, at least or at most), and
  *   - use the letters as asked. The letters a word "uses" are the ones the
@@ -68,13 +68,28 @@
     }
   }
 
+  const ORDERS = ["known", "longest", "shortest", "az"];
+
   /**
-   * The first `max` words that fit, A to Z, and whether there are more.
+   * The words in one of ORDERS. `rank` is how well known each word is (a Map, 0 for the best
+   * known). Words of the same length go by how well known they are, too.
+   */
+  function inOrder(words, order, rank) {
+    const az = [...words].sort();
+    if (order === "az") return az;
+    const known = [...az.filter((w) => rank.has(w)).sort((a, b) => rank.get(a) - rank.get(b)), ...az.filter((w) => !rank.has(w))];
+    if (order === "known") return known;
+    const way = order === "longest" ? -1 : 1;
+    return known.sort((a, b) => way * (a.length - b.length)); // sort keeps ties in place
+  }
+
+  /**
+   * The first `max` words in `list` that fit, in its order, and whether there are more.
    * `clues` is lowercase letters and "?"; `length` a number or 0 for any;
    * `letters` a string of lowercase letters ("" for no limit); `skip` says
    * which words to leave out.
    */
-  function find(trie, { clues = "", length = 0, lengthType = "exact", letters = "", lettersType = "somere", max = 100, skip = () => false } = {}) {
+  function find(list, { clues = "", length = 0, lengthType = "exact", letters = "", lettersType = "somere", max = 100, skip = () => false } = {}) {
     const pattern = new RegExp(clues.replaceAll("?", "."));
     const lettersToRemove = clues.replaceAll("?", "").split("");
     const tray = letters.split("");
@@ -82,30 +97,20 @@
     const fitsLength = (n) =>
       !len || (lengthType === "exact" && n === len) || (lengthType === "min" && n >= len) || (lengthType === "max" && n <= len);
     const words = [];
-    let more = false;
-    const stack = trie ? [[0, ""]] : [];
-    while (stack.length) {
-      const [node, prefix] = stack.pop();
-      if (trie.end[node] && pattern.test(prefix) && fitsLength(prefix.length)) {
-        const used = !tray.length ? [] : lettersToRemove.length ? removeMatchedLetters(prefix, pattern, lettersToRemove) : prefix.split("");
-        if ((!tray.length || usesLetters(used, tray, lettersType)) && !skip(prefix)) {
-          if (words.length === max) { more = true; break; }
-          words.push(prefix);
-        }
+    for (const word of list) {
+      if (word.length < clues.length || !fitsLength(word.length) || !pattern.test(word)) continue;
+      if (tray.length) {
+        const used = lettersToRemove.length ? removeMatchedLetters(word, pattern, lettersToRemove) : word.split("");
+        if (!usesLetters(used, tray, lettersType)) continue;
       }
-      // Longer words can't fit an exact or largest length that this one already reaches.
-      if (!len || lengthType === "min" || prefix.length < len) {
-        const children = [];
-        for (let c = trie.child[node]; c >= 0; c = trie.next[c]) children.push(c);
-        for (let i = children.length - 1; i >= 0; i--) {
-          stack.push([children[i], prefix + String.fromCharCode(97 + trie.letter[children[i]])]);
-        }
-      }
+      if (skip(word)) continue;
+      if (words.length === max) return { words, more: true };
+      words.push(word);
     }
-    return { words, more };
+    return { words, more: false };
   }
 
-  const api = { LENGTH_TYPES, LETTER_TYPES, find, usesLetters };
+  const api = { LENGTH_TYPES, LETTER_TYPES, ORDERS, inOrder, find, usesLetters };
   root.WordFinder = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
