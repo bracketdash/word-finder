@@ -22,4 +22,4 @@ The word list is sorted once, just after the page loads, by each word's place in
 
 [Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the boxes, and [AnnaGram](https://bracketdash.github.io/anna-gram/), a word library that plugs into Playset, reads the word list and knows how common each word is. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `finder.js` (the search), `all.js` (the word list, packed by AnnaGram) and `styles.css`. Open `index.html` straight from disk, or see it live.
 
-Tests: `npm install`, then `npm test`. `tests/finder.test.js` checks the search against a plain filter over the whole word list.
+Tests: `npm install`, then `npm test`. `tests/finder.test.js` checks the search against a plain filter over the whole word list. `tests/page.test.js` checks that `index.html` asks for the newest copy of each file. Run `npm run stamp` after changing one, so nobody's browser mixes the new page with an old file it had saved.

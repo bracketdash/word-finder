@@ -3,7 +3,8 @@
   "private": true,
   "description": "List every word that fits what you know: letters in order, a length, and letters the word may, must or can't use.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "stamp": "node tools/stamp.js"
   },
   "devDependencies": {
     "playset": "^1.1.2",
