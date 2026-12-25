@@ -34,6 +34,18 @@ input[type="number"] {
   width: 100%;
 }
 
+/* The length and the letters, side by side, with their options under both. */
+.pair {
+  column-gap: var(--ps-space-3);
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  margin-top: var(--ps-space-5);
+}
+
+.pair .field { display: flex; flex-direction: column; }
+.pair .field > input { margin-top: auto; min-width: 0; }
+.pair > fieldset { grid-column: 1 / -1; }
+
 /* Options that open under a box once something is typed in it. */
 fieldset {
   border: 1px solid var(--ps-line);
